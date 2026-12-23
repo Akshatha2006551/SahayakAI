@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Sahaaya AI - Multilingual emergency assistance and accessibility chatbot.">
+
+    <title>Sahaaya AI | Emergency Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="brand">
+            <div class="logo">S</div>
+
+            <div>
+                <h2>Sahaaya AI</h2>
+                <p>Your Intelligent Safety Companion</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="dot"></span>
+            AI Assistant Online
+        </div>
+
+    </header>
+
+
+    <main class="main">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <span class="tag">
+                AI POWERED EMERGENCY ASSISTANCE
+            </span>
+
+            <h1>
+                Help is always<br>
+                <span>within reach.</span>
+            </h1>
+
+            <p>
+                Speak in your language. Explain your situation.
+                Sahaaya AI is here to guide you.
+            </p>
+
+        </section>
+
+
+        <!-- EMERGENCY SECTION -->
+        <section class="emergency-card">
+
+            <div>
+                <h2>Need immediate help?</h2>
+                <p>For emergencies in India, call 112.</p>
+            </div>
+
+            <a href="tel:112" class="sos-btn">
+                🚨 SOS · Call 112
+            </a>
+
+        </section>
+        
+<!-- LIVE LOCATION SECTION -->
+
+<section class="location-card">
+
+    <h2>📍 Emergency Location Assistance</h2>
+
+    <p>
+        Find your current location and nearby hospitals.
+    </p>
+
+    <button type="button" id="locationBtn">
+        Find My Location
+    </button>
+
+    <p id="locationStatus" aria-live="polite">
+        Location has not been shared.
+    </p>
+
+    <div id="mapContainer" hidden>
+        <iframe
+            id="locationMap"
+            title="Your current location map"
+            width="100%"
+            height="300"
+            style="border:0; border-radius:12px;"
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <div id="hospitalResults"></div>
+
+</section>
+
+<!-- EMERGENCY RESOURCE DIRECTORY -->
+
+<section class="resource-card">
+
+    <h2>🚨 Emergency Resource Directory</h2>
+
+    <p>Quick access to emergency assistance in India.</p>
+
+    <div class="resource-grid">
+
+        <div class="resource-item">
+            <h3>🚑 Emergency Services</h3>
+            <p>National emergency response</p>
+            <a href="tel:112">Call 112</a>
+        </div>
+
+        <div class="resource-item">
+            <h3>🚒 Fire Services</h3>
+            <p>Fire and rescue assistance</p>
+            <a href="tel:112">Call 112</a>
+        </div>
+
+        <div class="resource-item">
+            <h3>👮 Police Assistance</h3>
+            <p>Police emergency assistance</p>
+            <a href="tel:112">Call 112</a>
+        </div>
+
+        <div class="resource-item">
+            <h3>🏥 Hospitals</h3>
+            <p>Find nearby medical facilities</p>
+            <a href="https://www.google.com/maps/search/hospitals+near+me"
+               target="_blank"
+               rel="noopener noreferrer">
+                Find Hospitals
+            </a>
+        </div>
+
+        <div class="resource-item">
+            <h3>🌪 Disaster Management</h3>
+            <p>Official disaster assistance</p>
+            <a href="https://ndma.gov.in/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit NDMA
+            </a>
+        </div>
+
+        <div class="resource-item">
+            <h3>🚨 Disaster Helpline</h3>
+            <p>National disaster response</p>
+            <a href="tel:112">Call 112 for emergencies</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+        <!-- ACCESSIBILITY SECTION -->
+        <section class="accessibility-card">
+
+            <h2>♿ Accessibility Mode</h2>
+
+            <p>Customize Sahaaya AI to your needs.</p>
+
+            <div class="accessibility-buttons">
+
+                <button type="button"
+                        onclick="toggleLargeText()">
+                    A+ Large Text
+                </button>
+
+                <button type="button"
+                        onclick="toggleHighContrast()">
+                    High Contrast
+                </button>
+
+                <button type="button"
+                        onclick="toggleSilentAssistance()">
+                    🤫 Silent Assistance
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SILENT ASSISTANCE -->
+        <section id="silentPanel"
+                 class="silent-panel"
+                 hidden>
+
+            <h3>Silent Assistance</h3>
+
+            <p>
+                Choose a message to communicate without speaking.
+            </p>
+
+            <button type="button"
+                    class="quick-message"
+                    data-message="I need emergency assistance.">
+                I need emergency assistance
+            </button>
+
+            <button type="button"
+                    class="quick-message"
+                    data-message="Please contact emergency services.">
+                Please contact emergency services
+            </button>
+
+            <button type="button"
+                    class="quick-message"
+                    data-message="I cannot speak. Please communicate by text.">
+                I cannot speak
+            </button>
+
+            <button type="button"
+                    class="quick-message"
+                    data-message="I need help finding a safe place.">
+                I need a safe place
+            </button>
+
+        </section>
+
+
+        <!-- CHAT SECTION -->
+        <section class="chat-card">
+
+            <div class="chat-heading">
+
+                <div>
+                    <h2>Talk to Sahaaya AI</h2>
+                    <p>Multilingual intelligent assistant</p>
+                </div>
+
+                <label for="language">Language</label>
+
+                <select id="language">
+
+                    <option value="en">English</option>
+
+                    <option value="kn">ಕನ್ನಡ</option>
+
+                    <option value="hi">हिन्दी</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div class="messages" id="messages"
+                 aria-live="polite"
+                 aria-label="Chat messages">
+
+                <div class="bot-message">
+
+                    <strong>Sahaaya AI</strong>
+
+                    <p>
+                        Namaste! How can I help you today?
+                        You can type or use the microphone.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT INPUT -->
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Describe your situation..."
+                    aria-label="Enter your message"
+                    autocomplete="off"
+                >
+
+                <button type="button"
+                        id="micBtn"
+                        title="Start voice input">
+                    🎙 Speak
+                </button>
+
+                <button type="button"
+                        id="stopVoiceBtn"
+                        title="Stop speaking">
+                    🔇 Stop
+                </button>
+
+                <button type="button"
+                        id="sendBtn">
+                    Send ➤
+                </button>
+
+            </div>
+
+
+            <p class="privacy">
+                Your safety matters. Share only the information needed.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            Sahaaya AI © 2026 | Designed for everyone.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
